@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Chen Liu's Homepage - Research</title>
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+            <!-- Bootstrap -->
+            <link href="css/bootstrap.min.css" rel="stylesheet" media="screen">
+        <meta charset="utf-8" />
+    </head>
+
+    <style>
+        /* Modify the background color */
+
+        .navbar {
+            background-color: #002F6C;
+        }
+        .navbar .navbar-brand,
+        .navbar .navbar-text {
+            color: #FFC72C;
+            font-size: 20px;
+            font-weight: bold;
+        }
+
+        /*.navbar .navbar-brand:hover { color:#FFC72C; } */
+        .navbar .navbar-brand {
+        color: #C1C6C8 !important;
+        }
+
+        .nav-item.active{
+        color: #FFC72C;
+        background-color: #757373;
+        }
+
+        .navbar-nav .nav-item .nav-link {
+        color: #C1C6C8;
+        }
+
+        .navbar-nav .nav-item.active .nav-link,
+        .navbar-nav .nav-item:hover .nav-link {
+            color: white;
+        }
+
+        .navbar {
+        padding-top: 0;
+        padding-bottom: 0;
+        }
+
+        .custom-toggler .navbar-toggler-icon {
+          background-image: url("data:image/svg+xml;charset=utf8,%3Csvg viewBox='0 0 32 32' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath stroke='rgba(255,199,44, 0.9)' stroke-width='2' stroke-linecap='round' stroke-miterlimit='10' d='M4 8h24M4 16h24M4 24h24'/%3E%3C/svg%3E");
+        }
+
+        .custom-toggler.navbar-toggler {
+          border-color: #FFC72C;
+        }
+
+        /* A row of figures below the text, centered, one common height, no captions */
+        .fig-row { display: flex; gap: 16px; margin: 8px auto 36px auto; }
+        .fig-row img { flex-basis: 0; min-width: 0; width: 100%; height: auto;
+                       padding: 4px; border: 1px solid #dee2e6; border-radius: 4px; background-color: white; }
+
+    </style>
+
+    <body style="background-color: white">
+
+        <nav class="navbar sticky-top navbar-expand-lg navbar-light justify-content-between">
+        <div class="container">
+            <a class="navbar-brand" href="#" mb-0 h1>Chen Liu</a>
+            <button class="navbar-toggler custom-toggler" type="button" data-toggle="collapse" data-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+           		 <span class="navbar-toggler-icon"></span>
+            </button>
+
+  		<div class="collapse navbar-collapse" id="navbarSupportedContent">
+    	<ul class="navbar-nav mr-auto ">
+       		 <li class="nav-item">
+                <a class="nav-link" href="index.html">Home </a>
+             </li>
+             <li class="nav-item">
+                <a class="nav-link" href="talks.html">News</a>
+             </li>
+             <li class="nav-item">
+                <a class="nav-link" href="publications.html">Publications</a>
+             </li>
+             <li class="nav-item active">
+                <a class="nav-link" href="#">Research<span class="sr-only">(current)</span></a>
+             </li>
+             <li class="nav-item">
+                <a class="nav-link" href="teaching.html">Teaching</a>
+             </li>
+        </ul>
+        </div>
+        </div>
+        </nav>
+
+        <br>
+        <br>
+        <div class="container">
+
+            <!-- Incompressible Navier-Stokes -->
+            <div class="row">
+                <div class="col-md-12">
+                    <h4>Incompressible Navier–Stokes</h4>
+
+                    <p class="text-justify">Permeability estimation from directly solving the incompressible Navier–Stokes equations on images of porous media has a wide range of applications in the petroleum industry. The pore space of a rock sample is resolved by micro-CT imaging, which leads to three-dimensional simulations in highly complex geometries. We developed a high-order incompressible Navier–Stokes simulator that combines a pressure projection scheme in time with interior penalty discontinuous Galerkin (DG) methods in space. The projection scheme decouples the velocity from the pressure at each time step. The DG discretization offers high-order accuracy, flexibility on complex meshes, and a highly parallelizable structure. The simulator estimates the permeability of rock samples directly from their micro-CT images. Numerical tests on porous media such as sphere packs and Berea sandstone show its accuracy and robustness.</p>
+
+                    <p class="text-justify">DG pressure projection methods are widely used in computational fluid dynamics, but their analysis is difficult because of the discontinuities across element faces. We proved the unconditional stability of the DG pressure projection scheme and derived optimal a priori error estimates for the velocity, together with error bounds for the pressure. These results provide a theoretical foundation for DG projection methods in incompressible flow simulators and in coupled systems built on the Navier–Stokes equations.</p>
+                </div>
+            </div>
+
+            <div class="fig-row" style="max-width: 822px">
+                <img src="Figures/research/ins_berea_microct.png" alt="Micro-CT image of a Berea sandstone sample" style="flex-grow: 1.923">
+                <img src="Figures/research/ins_berea_velocity.png" alt="Velocity field in the pore space of Berea sandstone" style="flex-grow: 1.037">
+                <img src="Figures/research/ins_berea_pressure.png" alt="Pressure field in the pore space of Berea sandstone" style="flex-grow: 1.037">
+            </div>
+
+            <!-- Pore-scale multi-phase flow -->
+            <div class="row">
+                <div class="col-md-12">
+                    <h4>Pore-scale multi-phase flow</h4>
+
+                    <p class="text-justify">Direct simulation of two-phase flow in the pore space of rocks gives insight into displacement processes at scales where Darcy-scale models break down, with applications such as enhanced oil recovery. We model two immiscible fluids by the Cahn–Hilliard–Navier–Stokes (CHNS) system, a phase-field model in which the interface between the fluids is a thin diffuse layer. Thus, moving contact lines and topological changes of the interface are captured without tracking the interface. Its simulation is challenging primarily because of the coupling of highly nonlinear equations and the need to conserve mass while keeping the order parameter within its physical bounds.</p>
+
+                    <p class="text-justify">We developed DG schemes for two-phase flow with different viscosities, densities, wettability, and soluble surfactants. On voxel images of rocks, a surface energy correction imposes the prescribed contact angle on jagged solid surfaces. For variable densities, flux and slope limiters provably keep the order parameter within its bounds. The schemes are implemented in a parallel simulator with high parallel efficiency. We also proved unique solvability, energy dissipation, and optimal a priori error estimates for both fully coupled and decoupled DG schemes for the CHNS system.</p>
+                </div>
+            </div>
+
+            <div class="fig-row" style="max-width: 683px">
+                <img src="Figures/research/chns_berea_two_phase_1.png" alt="Two-phase flow in Berea sandstone, snapshot 1" style="flex-grow: 1.037">
+                <img src="Figures/research/chns_berea_two_phase_2.png" alt="Two-phase flow in Berea sandstone, snapshot 2" style="flex-grow: 1.037">
+                <img src="Figures/research/chns_berea_two_phase_3.png" alt="Two-phase flow in Berea sandstone, snapshot 3" style="flex-grow: 1.037">
+            </div>
+
+            <!-- Hyperbolic conservation laws -->
+            <div class="row">
+                <div class="col-md-12">
+                    <h4>Hyperbolic conservation laws</h4>
+
+                    <p class="text-justify">Hyperbolic conservation laws, such as the compressible Euler and Navier–Stokes equations, are fundamental models in gas dynamics with broad applications in aeronautics, astronautics, and astrophysics. Numerical schemes for these equations need to preserve the positivity of density and internal energy for physically meaningful solutions and robust simulations. For viscous flows, a large time step size is also important for efficiency. Thus, it is desired to construct high-order schemes that are conservative and positivity-preserving under a standard hyperbolic CFL condition <i>&Delta;t</i> = <i>O</i>(<i>&Delta;x</i>).</p>
+
+                    <p class="text-justify">We constructed such a scheme for the compressible Navier–Stokes equations by Strang splitting, with a strong-stability-preserving Runge–Kutta DG method for the convection and a semi-implicit solver for the internal energy. The key is the monotonicity of the system matrix for the internal energy, which we proved for spectral element discretizations of degree up to three. The scheme is robust for demanding problems such as the low density and low pressure induced by high-speed shock diffraction. Numerical tests also show that higher-order bases produce much better numerical solutions. A similar monotonicity analysis gives high-order structure-preserving schemes for Fokker–Planck equations. We also developed bound-preserving techniques for Runge–Kutta DG methods with compact stencils. They avoid the order barriers of strong-stability-preserving time discretizations, which allows a four-stage, fourth-order bound-preserving scheme.</p>
+                </div>
+            </div>
+
+            <div class="fig-row" style="max-width: 947px">
+                <img src="Figures/research/shock_diffraction_Q2_h64.png" alt="Shock diffraction" style="flex-grow: 1.184">
+                <img src="Figures/research/cns_shock_reflection_diffraction.png" alt="Mach 10 shock reflection and diffraction" style="flex-grow: 1.497">
+                <img src="Figures/research/astro_physical_jet_Q2.png" alt="Mach 2000 astrophysical jet" style="flex-grow: 1.978">
+            </div>
+
+            <!-- Nonsmooth convex optimization (NSF DMS-2513106) -->
+            <div class="row">
+                <div class="col-md-12">
+                    <h4>Nonsmooth convex optimization</h4>
+
+                    <p class="text-justify">Many time-dependent PDEs preserve an admissible set, such as the maximum principle of parabolic equations or the invariant domain of gas dynamics. High-order DG methods do not preserve this set in general. Even the cell averages may leave it, especially for explicit time stepping with large time steps or without the strong-stability-preserving property, and for implicit time stepping. Our approach is a two-stage postprocessing. First, an optimization-based limiter finds the cell averages closest to the given ones in the <i>L</i><sup>2</sup> norm, subject to global conservation and the admissible set. Then the Zhang–Shu scaling limiter modifies the high-order moments in each cell to enforce the bounds at point values. The minimization can be solved by Douglas–Rachford splitting with nearly optimal parameters, derived from its asymptotic linear convergence, at a cost of <i>O</i>(<i>N</i>) for <i>N</i> cells. In 3D CHNS simulations, it enforces the bounds and conservation up to round-off error within 20 iterations per time step.</p>
+
+                    <p class="text-justify">In this framework, the only problem-specific ingredient is the projection onto the admissible set. For gas dynamics, an explicit projection onto the invariant domain enables efficient Douglas–Rachford and Davis–Yin splitting for &#8467;<sup>1</sup>- and &#8467;<sup>2</sup>-norm limiters. For ideal magnetohydrodynamics (MHD), slicing the admissible set by the magnetic energy reduces the projection to a one-dimensional minimization. For convection–diffusion equations, we proved that the cell average limiter is a nonexpansive metric projection, which leads to error estimates. We also designed a bound-preserving limiter for two-phase flow in porous media on non-matching meshes.</p>
+
+                    <p class="text-justify">This project is supported by the NSF grant <a href="https://www.nsf.gov/awardsearch/showAward?AWD_ID=2513106&amp;HistoricalAwards=false" target="_blank" rel="noopener noreferrer">DMS-2513106</a>.</p>
+                </div>
+            </div>
+
+            <div class="fig-row" style="max-width: 671px">
+                <img src="Figures/research/trefoil_knot.png" alt="Trefoil knot" style="flex-grow: 1.028">
+                <img src="Figures/research/sedov_blast_wave.png" alt="Sedov blast wave" style="flex-grow: 1.013">
+                <img src="Figures/research/opt_mhd_orszag_tang.png" alt="Orszag-Tang vortex" style="flex-grow: 1.013">
+            </div>
+
+            <div class="row">
+                <div class="col-md-12">
+                    <b>Related publications:</b>
+                    <ol>
+                        <li><strong>C. Liu</strong>, D. Milesis, C.-W. Shu, and X. Zhang (2026). “Efficient optimization-based invariant-domain-preserving limiters in solving gas dynamics equations.” <em>Journal of Computational Physics</em>, 558, p. 114839. <a href="https://www.sciencedirect.com/science/article/pii/S0021999126001890" target="_blank" rel="noopener noreferrer">[link]</a></li>
+
+                        <li>S. Lee, S. Lee, and <strong>C. Liu</strong> (2026). “Optimization-based cell average limiters as metric projections: Constrained evolution and convergence analysis for convection-diffusion equations.” <em>Submitted</em> <a href="https://arxiv.org/pdf/2610.33449" target="_blank" rel="noopener noreferrer">[link]</a></li>
+
+                        <li>S. Lee, S. Lee, and <strong>C. Liu</strong> (2026). “An optimization-based property-preserving limiter for two-phase flow in porous media on non-matching meshes.” <em>Submitted</em> <a href="https://arxiv.org/pdf/2610.33940" target="_blank" rel="noopener noreferrer">[link]</a></li>
+
+                        <li><strong>C. Liu</strong>, C.-W. Shu, and X. Zhang (2026). “Efficient admissible set projection in optimization-based invariant-domain-preserving limiters for ideal MHD.” <em>Submitted</em> <a href="https://arxiv.org/pdf/2605.10929" target="_blank" rel="noopener noreferrer">[link]</a></li>
+                    </ol>
+
+                    <p class="text-justify">The complete list of my publications is on the <a href="publications.html">Publications</a> page.</p>
+                </div>
+            </div>
+
+        </div>
+
+        <br>
+        <br>
+        <br>
+
+        <script src="https://code.jquery.com/jquery-3.1.1.slim.min.js" integrity="sha384-A7FZj7v+d/sdmMqp/nOQwliLvUsJfDHW+k9Omg/a/EheAdgtzNs3hpfag6Ed950n" crossorigin="anonymous"></script>
+        <script src="js/bootstrap.min.js"></script>
+    </body>
+</html>
